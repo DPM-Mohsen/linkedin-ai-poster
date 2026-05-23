@@ -1,15 +1,14 @@
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   try {
-    const { topic, tone, hook, length, hashtags, sfctx } = req.body;
-    const lengthMap = { short:"~150 words", medium:"~250 words", long:"~400 words" };
+    const { topic, tone, hook, lengthInstruction, hashtags, sfctx } = req.body;
     const prompt = `You are a LinkedIn content strategist for B2B SaaS. Write a high-performing LinkedIn post for a Salesforce Product Manager.
 
 Topic: ${topic}
 ${sfctx ? `Salesforce context: ${sfctx}` : ""}
 Tone: ${tone}
 Hook style: ${hook} — make the first line impossible to scroll past
-Length: ${lengthMap[length] || "~250 words"}
+Length: ${lengthInstruction}
 Hashtags: ${hashtags === "0" ? "No hashtags" : hashtags + " relevant hashtags at the very end"}
 
 Rules:
@@ -19,6 +18,7 @@ Rules:
 - End with a question or CTA to spark comments
 - Write in first person, sound authentically human
 - No subject line or title — just the post body
+- STRICTLY follow the length instruction above
 - Hashtags only at the very end if requested
 
 Return ONLY the post text, nothing else.`;

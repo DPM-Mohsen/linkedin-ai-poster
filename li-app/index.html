@@ -103,6 +103,29 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 .img-result{margin-top:10px;border-radius:8px;overflow:hidden;display:none}
 .img-result img{width:100%;border-radius:8px}
 .img-result.show{display:block}
+.img-section{margin-top:14px;background:#11111c;border:1px solid #1e1e32;border-radius:10px;overflow:hidden;display:none}
+.img-section.show{display:block}
+.img-section-hdr{padding:10px 12px;border-bottom:1px solid #1e1e32;display:flex;align-items:center;justify-content:space-between}
+.img-tabs{display:flex;gap:6px}
+.img-tab{padding:4px 12px;border-radius:16px;font-size:0.7rem;font-weight:700;border:1px solid #2a2a3e;background:#0d0d14;color:#6a6a8a;cursor:pointer;font-family:'Syne',sans-serif;transition:all 0.15s}
+.img-tab.active{border-color:#4f8ef7;background:rgba(79,142,247,0.15);color:#4f8ef7}
+.img-body{padding:12px}
+.img-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.img-thumb{border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all 0.15s;aspect-ratio:16/9;background:#0d0d14}
+.img-thumb:hover{border-color:#4f8ef7}
+.img-thumb.selected{border-color:#34d399}
+.img-thumb img{width:100%;height:100%;object-fit:cover}
+.img-selected{border-radius:8px;overflow:hidden;margin-bottom:10px;display:none}
+.img-selected.show{display:block}
+.img-selected img{width:100%;border-radius:8px}
+.img-credit{font-size:0.68rem;color:#5a5a7a;margin-top:4px;text-align:center}
+.img-credit a{color:#4f8ef7;text-decoration:none}
+.img-ref-box{background:#0d0d14;border:1px solid #1e1e32;border-radius:8px;padding:10px;margin-top:8px;display:none}
+.img-ref-box.show{display:block}
+.img-ref-label{font-size:0.68rem;color:#5a5a7a;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.7px}
+.img-ref-text{font-size:0.78rem;color:#a0a0c0;line-height:1.5;word-break:break-all}
+.dalle-prompt{width:100%;background:#0d0d14;border:1px solid #1e1e32;border-radius:8px;color:#e2e2ee;font-family:inherit;font-size:0.82rem;padding:8px 11px;outline:none;resize:vertical;min-height:52px;margin-bottom:8px}
+
 @media(max-width:500px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.card-acts{margin-top:8px}}
 </style>
 </head>
@@ -444,6 +467,10 @@ function showOutput() {
     `<div class="ver-btn${i===currentVer?' active':''}" onclick="selectVer(${i})">v${i+1}</div>`
   ).join('');
   document.getElementById("outBody").innerText = versions[currentVer];
+  // Show image section and auto-fill DALL-E prompt
+  document.getElementById("imgSection").classList.add("show");
+  const topicVal = document.getElementById("topic").value.trim();
+  if (topicVal) document.getElementById("dallePrompt").value = topicVal;
   updateCount();
   renderPostActions("postActions");
 }
@@ -742,6 +769,106 @@ function startScheduleTimer() {
     }
     if (changed) { saveBacklog(); showToast("📬 Scheduled post sent to LinkedIn!", "success"); }
   }, 60000);
+}
+
+
+// ── IMAGE ──
+let selectedImageUrl = "";
+let selectedImageCredit = "";
+let currentImgTab = "dalle";
+
+function switchImgTab(tab) {
+  currentImgTab = tab;
+  document.getElementById("imgTabDalle").classList.toggle("active", tab==="dalle");
+  document.getElementById("imgTabUnsplash").classList.toggle("active", tab==="unsplash");
+  document.getElementById("imgPanelDalle").style.display = tab==="dalle" ? "block" : "none";
+  document.getElementById("imgPanelUnsplash").style.display = tab==="unsplash" ? "block" : "none";
+}
+
+async function generateImage(mode) {
+  const topic = document.getElementById("topic").value.trim() || "business professional";
+  const loadId = mode==="dalle" ? "imgLoading" : "imgLoadingU";
+  const btnId = mode==="dalle" ? "dalleBtn" : "unsplashBtn";
+  document.getElementById(loadId).classList.add("show");
+  document.getElementById(btnId).disabled = true;
+
+  try {
+    const prompt = mode==="dalle" ? (document.getElementById("dallePrompt").value.trim() || topic) : topic;
+    const res = await fetch("/api/image", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ topic: prompt, mode })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    if (mode==="dalle") {
+      document.getElementById("dalleImg").src = data.url;
+      document.getElementById("dalleCredit").textContent = data.credit;
+      document.getElementById("dalleResult").classList.add("show");
+      selectImage(data.url, data.credit, null);
+    } else {
+      const grid = document.getElementById("unsplashGrid");
+      grid.innerHTML = (data.photos||[]).map((p,i) =>
+        `<div class="img-thumb" id="thumb-${i}" onclick="selectUnsplash(${i},'${encodeURIComponent(p.url)}','${encodeURIComponent(p.credit)}','${encodeURIComponent(p.creditUrl||'')}','${encodeURIComponent(p.unsplashUrl||'')}')">
+          <img src="${p.thumb||p.url}" alt="photo ${i+1}" loading="lazy">
+        </div>`
+      ).join('');
+    }
+  } catch(e) {
+    showToast("❌ Image error: " + e.message, "error");
+    if (e.message.includes("OpenAI")) showToast("Add OPENAI_API_KEY in Vercel env vars", "error");
+  } finally {
+    document.getElementById(loadId).classList.remove("show");
+    document.getElementById(btnId).disabled = false;
+  }
+}
+
+function selectUnsplash(idx, urlEnc, creditEnc, creditUrlEnc, unsplashUrlEnc) {
+  const url = decodeURIComponent(urlEnc);
+  const credit = decodeURIComponent(creditEnc);
+  const creditUrl = decodeURIComponent(creditUrlEnc);
+  const unsplashUrl = decodeURIComponent(unsplashUrlEnc);
+  document.querySelectorAll('.img-thumb').forEach(t => t.classList.remove('selected'));
+  document.getElementById("thumb-" + idx)?.classList.add('selected');
+  document.getElementById("unsplashImg").src = url;
+  const creditEl = document.getElementById("unsplashCredit");
+  creditEl.innerHTML = `${credit} on <a href="${unsplashUrl}" target="_blank">Unsplash</a>`;
+  document.getElementById("unsplashSelected").classList.add("show");
+  selectImage(url, credit + " (Unsplash)", unsplashUrl);
+}
+
+function selectImage(url, credit, sourceUrl) {
+  selectedImageUrl = url;
+  selectedImageCredit = credit;
+  const refBox = document.getElementById("imgRefBox");
+  const refText = document.getElementById("imgRefText");
+  refBox.classList.add("show");
+  const ref = sourceUrl ? `📷 Image: ${credit}\nSource: ${sourceUrl}` : `🎨 Image: ${credit}`;
+  refText.textContent = ref;
+  // Auto-append reference to post
+  const postEl = document.getElementById("outBody");
+  if (postEl) {
+    let text = postEl.innerText.trim();
+    // Remove old image reference if exists
+    text = text.replace(/\n\n📷 Image:.*|\n\n🎨 Image:.*/s, '');
+    postEl.innerText = text + "\n\n" + ref;
+    updateCount();
+  }
+  showToast("✅ Image reference added to post!", "success");
+}
+
+function removeImageRef() {
+  selectedImageUrl = "";
+  selectedImageCredit = "";
+  document.getElementById("imgRefBox").classList.remove("show");
+  const postEl = document.getElementById("outBody");
+  if (postEl) {
+    let text = postEl.innerText.trim();
+    text = text.replace(/\n\n📷 Image:[\s\S]*$|\n\n🎨 Image:[\s\S]*$/, '');
+    postEl.innerText = text;
+    updateCount();
+  }
+  showToast("Image reference removed.", "info");
 }
 
 // ── UTILS ──

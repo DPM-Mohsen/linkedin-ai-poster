@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/api/generate", "destination": "/api/generate.js" },
     { "source": "/api/post", "destination": "/api/post.js" },
+    { "source": "/api/image", "destination": "/api/image.js" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -14,8 +14,6 @@ body{font-family:'DM Sans',sans-serif;background:#0d0d14;color:#e2e2ee;min-heigh
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#0d0d14}::-webkit-scrollbar-thumb{background:#1e1e32;border-radius:4px}
 input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{filter:invert(0.4)}
 select option{background:#11111c}
- 
-/* HEADER */
 .header{background:linear-gradient(135deg,#0f0f1a,#0d1a2e);border-bottom:1px solid #1e1e32;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
 .logo{display:flex;align-items:center;gap:10px}
 .logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#0A66C2,#4f8ef7);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:13px;font-family:'Syne',sans-serif}
@@ -23,50 +21,39 @@ select option{background:#11111c}
 .logo-sub{font-size:0.62rem;color:#5a5a7a}
 .badge{display:flex;align-items:center;gap:5px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.25);border-radius:20px;padding:4px 10px;font-size:0.68rem;color:#34d399;font-weight:600}
 .dot{width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
- 
-/* NAV */
-.nav{display:flex;background:#0d0d14;border-bottom:1px solid #1e1e32;position:sticky;top:58px;z-index:99}
-.nav-btn{flex:1;padding:10px 4px;text-align:center;font-family:'Syne',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#4a4a6a;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;position:relative}
+.nav{display:flex;background:#0d0d14;border-bottom:1px solid #1e1e32;position:sticky;top:58px;z-index:99;overflow-x:auto}
+.nav-btn{flex:1;min-width:80px;padding:10px 4px;text-align:center;font-family:'Syne',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#4a4a6a;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap;position:relative}
 .nav-btn.active{color:#4f8ef7;border-bottom-color:#4f8ef7}
-.nav-badge{position:absolute;top:6px;right:calc(50% - 22px);background:#4f8ef7;color:white;border-radius:50%;width:14px;height:14px;font-size:0.58rem;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
- 
-/* PANELS */
+.nav-badge{position:absolute;top:6px;right:calc(50% - 24px);background:#4f8ef7;color:white;border-radius:50%;width:14px;height:14px;font-size:0.58rem;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
 .panel{max-width:720px;margin:0 auto;padding:20px;display:none}
 .panel.active{display:block}
- 
-/* FORM */
 .field{margin-bottom:14px}
 label{display:block;font-size:0.68rem;color:#5a5a7a;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.7px}
-textarea,select,input[type=text],input[type=url],input[type=date],input[type=time]{width:100%;background:#11111c;border:1px solid #1e1e32;border-radius:8px;color:#e2e2ee;font-family:inherit;font-size:0.85rem;padding:9px 12px;outline:none;transition:border-color 0.2s}
+textarea,select,input[type=text],input[type=url],input[type=date],input[type=time],input[type=number]{width:100%;background:#11111c;border:1px solid #1e1e32;border-radius:8px;color:#e2e2ee;font-family:inherit;font-size:0.85rem;padding:9px 12px;outline:none;transition:border-color 0.2s}
 textarea{resize:vertical;line-height:1.5}
 textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
- 
-/* TAGS */
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{padding:4px 11px;border-radius:20px;font-size:0.72rem;font-weight:600;border:1px solid #1e1e32;background:#11111c;color:#5a5a7a;cursor:pointer;transition:all 0.15s;user-select:none}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:5px 13px;border-radius:20px;font-size:0.72rem;font-weight:600;border:1px solid #2a2a3e;background:#11111c;color:#6a6a8a;cursor:pointer;transition:all 0.15s;user-select:none}
+.tag:hover{border-color:#4f8ef7;color:#4f8ef7}
+.tag.active{border-color:#4f8ef7;background:rgba(79,142,247,0.15);color:#4f8ef7}
 .tag.sm{padding:3px 9px;font-size:0.68rem}
-.tag.active{border-color:#4f8ef7;background:rgba(79,142,247,0.12);color:#4f8ef7}
- 
-/* BUTTONS */
+.tag.sm.active{border-color:#4f8ef7;background:rgba(79,142,247,0.15);color:#4f8ef7}
 .btn-primary{width:100%;padding:12px;background:linear-gradient(135deg,#4f8ef7,#7c5ff7);border:none;border-radius:9px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:white;cursor:pointer;margin-top:6px;transition:opacity 0.2s}
 .btn-primary:disabled{opacity:0.5;cursor:not-allowed}
 .btn-li{width:100%;padding:12px;background:linear-gradient(135deg,#0A66C2,#0855a8);border:none;border-radius:9px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
 .btn-li:disabled{opacity:0.6}
-.btn-sent{width:100%;padding:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:9px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:#34d399;text-align:center;margin-top:10px}
+.btn-posted{width:100%;padding:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:9px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:#34d399;text-align:center;margin-top:10px}
 .btn-sm{padding:5px 10px;border-radius:6px;font-size:0.68rem;font-weight:600;border:1px solid #1e1e32;background:#1a1a28;color:#8a8aaa;cursor:pointer;font-family:'Syne',sans-serif}
 .btn-sm:hover{border-color:#4f8ef7;color:#4f8ef7}
 .btn-purple{padding:5px 10px;border-radius:6px;font-size:0.68rem;font-weight:600;border:1px solid rgba(167,139,250,0.3);background:rgba(167,139,250,0.1);color:#a78bfa;cursor:pointer;font-family:'Syne',sans-serif}
 .btn-green{padding:5px 10px;border-radius:6px;font-size:0.68rem;font-weight:700;border:1px solid #34d399;background:rgba(52,211,153,0.2);color:#34d399;cursor:pointer;font-family:'Syne',sans-serif}
 .btn-red{padding:5px 10px;border-radius:6px;font-size:0.68rem;font-weight:600;border:1px solid rgba(248,113,113,0.3);background:rgba(248,113,113,0.1);color:#f87171;cursor:pointer;font-family:'Syne',sans-serif}
- 
-/* LOADING */
 .loading{display:none;align-items:center;gap:8px;padding:10px 0;color:#4f8ef7;font-size:0.8rem}
 .loading.show{display:flex}
 .spinner{width:16px;height:16px;border:2px solid rgba(79,142,247,0.2);border-top-color:#4f8ef7;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
 .spinner-w{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
- 
-/* OUTPUT */
 .out-wrap{margin-top:14px;background:#11111c;border:1px solid #1e1e32;border-radius:10px;overflow:hidden;display:none}
 .out-wrap.show{display:block}
 .out-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #1e1e32;flex-wrap:wrap;gap:5px}
@@ -78,11 +65,9 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 .ver-bar{display:flex;gap:5px;padding:8px 12px 0}
 .ver-btn{padding:2px 9px;border-radius:10px;font-size:0.65rem;font-weight:700;border:1px solid #1e1e32;background:#1a1a28;color:#5a5a7a;cursor:pointer;font-family:'Syne',sans-serif}
 .ver-btn.active{border-color:#a78bfa;background:rgba(167,139,250,0.12);color:#a78bfa}
- 
-/* CARDS */
 .card{background:#11111c;border:1px solid #1e1e32;border-radius:10px;padding:13px 14px;margin-bottom:10px}
 .card.scheduled{border-color:rgba(79,142,247,0.35)}
-.card.done{opacity:0.55}
+.card.posted-card{opacity:0.6}
 .add-card{background:#0f0f1c;border:1px dashed #2a2a40;border-radius:10px;padding:14px;margin-bottom:14px}
 .sec-title{font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#5a5a7a;margin-bottom:10px}
 .divider{border:none;border-top:1px solid #1e1e32;margin:16px 0}
@@ -96,32 +81,35 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 .expanded.show{display:block}
 .generated-preview{background:#0d0d14;border-radius:8px;padding:10px;font-size:0.78rem;color:#c0c0d8;line-height:1.65;white-space:pre-wrap;max-height:150px;overflow-y:auto;margin-bottom:10px}
 .reschedule-box{background:rgba(79,142,247,0.05);border:1px solid #1e1e32;border-radius:8px;padding:10px}
-.empty{text-align:center;padding:50px 20px;color:#3a3a5a}
+.empty{text-align:center;padding:50px 20px;color:#3a5a5a}
 .backlog-stats{display:flex;gap:10px;font-size:0.7rem;color:#5a5a7a}
- 
-/* PREVIEW */
 .preview-card{background:white;border-radius:12px;padding:18px;margin-bottom:12px}
 .preview-author{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0A66C2,#0099ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:0.95rem;flex-shrink:0}
-.preview-text{white-space:pre-wrap;color:#333;font-size:0.88rem;line-height:1.7}
-.preview-actions{margin-top:12px;padding-top:10px;border-top:1px solid #eee;display:flex;gap:16px}
-.preview-action{font-size:0.75rem;color:#666;font-weight:600}
- 
-/* TOAST */
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;padding:11px 20px;border-radius:10px;color:white;font-weight:700;font-size:0.85rem;box-shadow:0 4px 30px rgba(0,0,0,0.5);animation:fadeDown 0.25s ease;display:none;max-width:90%;text-align:center}
 .toast.show{display:block}
- 
-/* WARN BOX */
 .warn-box{background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.12);border-radius:8px;padding:10px;font-size:0.72rem;color:#8a7a5a;line-height:1.6;margin-top:8px}
- 
-@media(max-width:500px){.grid2{grid-template-columns:1fr}.card-acts{margin-top:8px}}
+.length-control{background:#11111c;border:1px solid #1e1e32;border-radius:8px;padding:12px;margin-bottom:14px}
+.length-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.length-preset{padding:4px 10px;border-radius:16px;font-size:0.7rem;font-weight:600;border:1px solid #2a2a3e;background:#0d0d14;color:#6a6a8a;cursor:pointer;transition:all 0.15s}
+.length-preset.active{border-color:#4f8ef7;background:rgba(79,142,247,0.15);color:#4f8ef7}
+.length-slider{width:100%;accent-color:#4f8ef7;margin:6px 0}
+.history-card{background:#11111c;border:1px solid #1e1e32;border-radius:10px;padding:14px;margin-bottom:10px}
+.history-text{font-size:0.82rem;color:#c0c0d8;line-height:1.65;white-space:pre-wrap;max-height:120px;overflow:hidden;position:relative;margin-bottom:10px}
+.history-text.expanded{max-height:none}
+.history-text::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(transparent,#11111c);pointer-events:none}
+.history-text.expanded::after{display:none}
+.history-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:0.68rem;color:#5a5a7a}
+.img-result{margin-top:10px;border-radius:8px;overflow:hidden;display:none}
+.img-result img{width:100%;border-radius:8px}
+.img-result.show{display:block}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.card-acts{margin-top:8px}}
 </style>
 </head>
 <body>
- 
+
 <div id="toast" class="toast"></div>
- 
-<!-- HEADER -->
+
 <div class="header">
   <div class="logo">
     <div class="logo-icon">in</div>
@@ -132,18 +120,15 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
   </div>
   <div class="badge"><div class="dot"></div> Live</div>
 </div>
- 
-<!-- NAV -->
+
 <div class="nav">
-  <div class="nav-btn active" onclick="switchTab('backlog',this)" id="navBacklog">
-    📋 Backlog & Schedule
-    <span class="nav-badge" id="backlogBadge" style="display:none">0</span>
-  </div>
-  <div class="nav-btn" onclick="switchTab('generate',this)">✦ Generate</div>
-  <div class="nav-btn" onclick="switchTab('preview',this)">◈ Preview</div>
+  <div class="nav-btn active" id="nav-backlog" onclick="switchTab('backlog')">📋 Backlog</div>
+  <div class="nav-btn" id="nav-generate" onclick="switchTab('generate')">✦ Generate</div>
+  <div class="nav-btn" id="nav-history" onclick="switchTab('history')">📰 History</div>
+  <div class="nav-btn" id="nav-preview" onclick="switchTab('preview')">◈ Preview</div>
 </div>
- 
-<!-- ═══ BACKLOG TAB ═══ -->
+
+<!-- BACKLOG TAB -->
 <div id="tab-backlog" class="panel active">
   <div class="sec-title">+ New Topic</div>
   <div class="add-card">
@@ -162,8 +147,8 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
     <div class="sched-box">
       <label style="color:#4f8ef7;margin-bottom:8px;display:block;font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.7px">📅 Schedule (optional)</label>
       <div class="grid2">
-        <div><label>Date</label><input type="date" id="newDate" style="color-scheme:dark" onchange="updateSchedPreview()"></div>
-        <div><label>Time</label><input type="time" id="newTime" value="09:00" style="color-scheme:dark" onchange="updateSchedPreview()"></div>
+        <div><label>Date</label><input type="date" id="newDate" style="color-scheme:dark" oninput="updateSchedPreview()"></div>
+        <div><label>Time</label><input type="time" id="newTime" value="09:00" style="color-scheme:dark" oninput="updateSchedPreview()"></div>
       </div>
       <div id="schedPreview" style="font-size:0.7rem;color:#4f8ef7;margin-top:6px"></div>
     </div>
@@ -173,58 +158,67 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
     </div>
     <button class="btn-primary" id="addBtn" onclick="addToBacklog()">+ Add to Backlog</button>
   </div>
- 
   <hr class="divider">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
     <div class="sec-title" style="margin:0">Your Backlog & Queue</div>
     <div class="backlog-stats" id="backlogStats"></div>
   </div>
-  <div id="backlogList">
-    <div class="empty"><div style="font-size:2rem;margin-bottom:8px">📋</div><div>No topics yet — add your first idea above!</div></div>
-  </div>
-  <div class="warn-box">⏰ Scheduled posts auto-send while this page is open. Keep the tab open at the scheduled time for auto-posting to work.</div>
+  <div id="backlogList"></div>
+  <div class="warn-box">⏰ Scheduled posts auto-send while this page is open.</div>
 </div>
- 
-<!-- ═══ GENERATE TAB ═══ -->
+
+<!-- GENERATE TAB -->
 <div id="tab-generate" class="panel">
   <div class="field">
     <label>What's this post about?</label>
-    <textarea id="topic" rows="3" placeholder="e.g. Why modern companies need a Salesforce PM — the role evolved from admin to AI orchestrator..."></textarea>
+    <textarea id="topic" rows="3" placeholder="e.g. Why modern companies need a Salesforce PM..."></textarea>
   </div>
   <div class="field">
     <label>Tone</label>
     <div class="tags" id="toneGroup"></div>
   </div>
-  <div class="grid2 field">
-    <div>
-      <label>Length</label>
-      <select id="length">
-        <option value="short">Short (~150w)</option>
-        <option value="medium" selected>Medium (~250w)</option>
-        <option value="long">Long (~400w)</option>
-      </select>
+
+  <!-- LENGTH CONTROL -->
+  <div class="length-control">
+    <label style="margin-bottom:8px">Post length</label>
+    <div class="length-presets">
+      <div class="length-preset" onclick="setLengthPreset(1,this)">1 sentence</div>
+      <div class="length-preset" onclick="setLengthPreset(2,this)">2 sentences</div>
+      <div class="length-preset active" onclick="setLengthPreset(50,this)">Short (~50w)</div>
+      <div class="length-preset" onclick="setLengthPreset(150,this)">Medium (~150w)</div>
+      <div class="length-preset" onclick="setLengthPreset(250,this)">Long (~250w)</div>
+      <div class="length-preset" onclick="setLengthPreset(400,this)">Extended (~400w)</div>
     </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <input type="range" class="length-slider" id="lengthSlider" min="1" max="400" value="50" oninput="onSliderChange(this.value)">
+      <span id="lengthDisplay" style="font-size:0.78rem;color:#4f8ef7;font-weight:700;min-width:60px">~50 words</span>
+    </div>
+  </div>
+
+  <div class="grid2 field">
     <div>
       <label>Hashtags</label>
       <select id="hashtags">
+        <option value="0">No hashtags</option>
         <option value="3">3 hashtags</option>
         <option value="5" selected>5 hashtags</option>
         <option value="7">7 hashtags</option>
-        <option value="0">None</option>
       </select>
     </div>
+    <div>
+      <label>Salesforce context</label>
+      <input type="text" id="sfctx" placeholder="e.g. Agentforce, Einstein AI...">
+    </div>
   </div>
-  <div class="field">
-    <label>Salesforce context (optional)</label>
-    <input type="text" id="sfctx" placeholder="e.g. Agentforce, Einstein AI, Spring '26 release...">
-  </div>
+
   <div class="field">
     <label>Hook style</label>
     <div class="tags" id="hookGroup"></div>
   </div>
+
   <button class="btn-primary" id="genBtn" onclick="generate(false)">✦ Generate with Claude</button>
   <div class="loading" id="loading"><div class="spinner"></div><span id="loadingMsg">Claude is writing your post...</span></div>
- 
+
   <div class="out-wrap" id="outWrap">
     <div class="ver-bar" id="verBar"></div>
     <div class="out-hdr">
@@ -240,8 +234,17 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
     <div class="out-actions" id="postActions"></div>
   </div>
 </div>
- 
-<!-- ═══ PREVIEW TAB ═══ -->
+
+<!-- HISTORY TAB -->
+<div id="tab-history" class="panel">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div class="sec-title" style="margin:0">📰 Published Posts</div>
+    <button class="btn-sm" onclick="clearHistory()" style="color:#f87171;border-color:rgba(248,113,113,0.3)">Clear all</button>
+  </div>
+  <div id="historyList"></div>
+</div>
+
+<!-- PREVIEW TAB -->
 <div id="tab-preview" class="panel">
   <div id="previewEmpty" class="empty">
     <div style="font-size:2.5rem;margin-bottom:10px">📝</div>
@@ -257,74 +260,126 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
           <div style="color:#999;font-size:0.68rem">Just now · 🌐</div>
         </div>
       </div>
-      <div class="preview-text" id="previewText"></div>
-      <div class="preview-actions">
-        <span class="preview-action">👍 Like</span>
-        <span class="preview-action">💬 Comment</span>
-        <span class="preview-action">🔄 Repost</span>
-        <span class="preview-action">✉️ Send</span>
+      <div style="white-space:pre-wrap;color:#333;font-size:0.88rem;line-height:1.7" id="previewText"></div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid #eee;display:flex;gap:16px">
+        <span style="font-size:0.75rem;color:#666;font-weight:600">👍 Like</span>
+        <span style="font-size:0.75rem;color:#666;font-weight:600">💬 Comment</span>
+        <span style="font-size:0.75rem;color:#666;font-weight:600">🔄 Repost</span>
+        <span style="font-size:0.75rem;color:#666;font-weight:600">✉️ Send</span>
       </div>
     </div>
     <div id="previewPostActions"></div>
   </div>
 </div>
- 
+
 <script>
-// ─── CONFIG ───
 const TONES = ["Thought leadership","Storytelling","Educational","Conversational","Data-driven"];
 const HOOKS = ["Bold statement","Question","Controversial take","Personal story","Stat/Data"];
 const LOADING_MSGS = ["Claude is writing your post...","Nailing the hook...","Adding that PM edge...","Polishing the punchline...","Almost done..."];
-const STATUS_COLOR = { pending:"#fbbf24", scheduled:"#4f8ef7", sent:"#34d399", failed:"#f87171", done:"#34d399", posted:"#34d399" };
+const STATUS_COLOR = { pending:"#fbbf24", scheduled:"#4f8ef7", posted:"#34d399", failed:"#f87171", done:"#34d399", sent:"#34d399" };
 const TODAY = new Date().toISOString().split("T")[0];
- 
-// ─── STATE ───
-let currentTone = "Thought leadership";
-let currentHook = "Bold statement";
-let newTone = "Thought leadership";
-let newHook = "Bold statement";
+
+let state = {
+  tone: "Thought leadership",
+  hook: "Bold statement",
+  newTone: "Thought leadership",
+  newHook: "Bold statement",
+  lengthWords: 50,
+  lengthMode: "words"
+};
 let versions = [];
 let currentVer = 0;
-let backlog = JSON.parse(localStorage.getItem("li_backlog_v3") || "[]");
+let backlog = JSON.parse(localStorage.getItem("li_backlog_v4") || "[]");
+let history = JSON.parse(localStorage.getItem("li_history_v1") || "[]");
 let loadingInterval = null;
 let expandedId = null;
 let generatingId = null;
- 
-// ─── INIT ───
+
+// ── INIT ──
 function init() {
-  renderTags("toneGroup", TONES, currentTone, v => { currentTone = v; renderTags("toneGroup", TONES, currentTone, arguments.callee); });
-  renderTags("hookGroup", HOOKS, currentHook, v => { currentHook = v; renderTags("hookGroup", HOOKS, currentHook, arguments.callee); });
-  renderTags("newToneGroup", TONES, newTone, v => { newTone = v; renderTags("newToneGroup", TONES, newTone, arguments.callee); }, true);
-  renderTags("newHookGroup", HOOKS, newHook, v => { newHook = v; renderTags("newHookGroup", HOOKS, newHook, arguments.callee); }, true);
+  buildTags("toneGroup", TONES, "tone");
+  buildTags("hookGroup", HOOKS, "hook");
+  buildTags("newToneGroup", TONES, "newTone", true);
+  buildTags("newHookGroup", HOOKS, "newHook", true);
   renderBacklog();
+  renderHistory();
   startScheduleTimer();
 }
- 
-function renderTags(id, options, current, onChange, small) {
-  const el = document.getElementById(id);
-  el.innerHTML = options.map(o =>
-    `<div class="tag${small?' sm':''}${o===current?' active':''}" onclick="(${onChange.toString()})('${o}')">${o}</div>`
-  ).join('');
+
+function buildTags(containerId, options, stateKey, small) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = options.map(o => {
+    const isActive = state[stateKey] === o;
+    return `<div class="tag${small?' sm':''}${isActive?' active':''}" onclick="selectTag('${containerId}','${options.join('|')}','${stateKey}','${o}')">${o}</div>`;
+  }).join('');
 }
- 
-// ─── TABS ───
-function switchTab(name, el) {
+
+function selectTag(containerId, optionsStr, stateKey, value) {
+  state[stateKey] = value;
+  buildTags(containerId, optionsStr.split('|'), stateKey, containerId.includes('new'));
+}
+
+// ── TABS ──
+function switchTab(name) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   if (name === 'preview') renderPreview();
+  if (name === 'history') renderHistory();
 }
- 
-// ─── TOAST ───
-function showToast(msg, type="success") {
+
+// ── TOAST ──
+function showToast(msg, type) {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.style.background = type==="error" ? "rgba(248,113,113,0.97)" : type==="info" ? "rgba(79,142,247,0.97)" : "rgba(52,211,153,0.97)";
   t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 4000);
 }
- 
-// ─── LOADING ───
+
+// ── LENGTH CONTROL ──
+function setLengthPreset(words, el) {
+  document.querySelectorAll('.length-preset').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  state.lengthWords = words;
+  const slider = document.getElementById('lengthSlider');
+  const display = document.getElementById('lengthDisplay');
+  if (words <= 2) {
+    slider.value = words;
+    display.textContent = words === 1 ? "1 sentence" : "2 sentences";
+    state.lengthMode = "sentences";
+  } else {
+    slider.value = Math.min(words, 400);
+    display.textContent = "~" + words + " words";
+    state.lengthMode = "words";
+  }
+}
+
+function onSliderChange(val) {
+  state.lengthWords = parseInt(val);
+  document.querySelectorAll('.length-preset').forEach(p => p.classList.remove('active'));
+  const display = document.getElementById('lengthDisplay');
+  if (val <= 2) {
+    display.textContent = val == 1 ? "1 sentence" : "2 sentences";
+    state.lengthMode = "sentences";
+  } else {
+    display.textContent = "~" + val + " words";
+    state.lengthMode = "words";
+  }
+}
+
+function getLengthInstruction() {
+  if (state.lengthMode === "sentences") {
+    return state.lengthWords === 1
+      ? "Write EXACTLY 1 sentence. One single punchy sentence only."
+      : "Write EXACTLY 2 sentences. Two sentences maximum, no more.";
+  }
+  return `Write approximately ${state.lengthWords} words.`;
+}
+
+// ── LOADING ──
 function startLoading() {
   document.getElementById("loading").classList.add("show");
   document.getElementById("genBtn").disabled = true;
@@ -334,50 +389,44 @@ function startLoading() {
     document.getElementById("loadingMsg").textContent = LOADING_MSGS[i];
   }, 1600);
 }
- 
 function stopLoading() {
   document.getElementById("loading").classList.remove("show");
   document.getElementById("genBtn").disabled = false;
   clearInterval(loadingInterval);
 }
- 
-// ─── GENERATE ───
+
+// ── GENERATE ──
 async function generate(addVersion) {
   const topic = document.getElementById("topic").value.trim();
   if (!topic) { showToast("Please enter a topic first.", "error"); return; }
- 
   startLoading();
   try {
     const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: "POST", headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
-        topic, tone: currentTone, hook: currentHook,
-        length: document.getElementById("length").value,
+        topic, tone: state.tone, hook: state.hook,
+        lengthInstruction: getLengthInstruction(),
         hashtags: document.getElementById("hashtags").value,
         sfctx: document.getElementById("sfctx").value.trim()
       })
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
- 
     if (addVersion) { versions.push(data.post); currentVer = versions.length - 1; }
     else { versions = [data.post]; currentVer = 0; }
- 
     showOutput();
   } catch(e) { showToast("❌ Error: " + e.message, "error"); }
   finally { stopLoading(); }
 }
- 
+
 async function improve() {
   const text = document.getElementById("outBody").innerText.trim();
   if (!text) return;
   startLoading();
   try {
     const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ topic: `Improve this LinkedIn post. Sharpen the hook, tighten the flow, keep same length. Return only the improved post:\n\n${text}`, tone: currentTone, hook: currentHook, length: "medium", hashtags: "0", sfctx: "" })
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ topic: `Improve this LinkedIn post. Sharpen the hook, tighten the flow. Return only the improved post:\n\n${text}`, tone: state.tone, hook: state.hook, lengthInstruction: getLengthInstruction(), hashtags: "0", sfctx: "" })
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
@@ -386,84 +435,138 @@ async function improve() {
   } catch(e) { showToast("❌ Error: " + e.message, "error"); }
   finally { stopLoading(); }
 }
- 
+
 function showOutput() {
-  const wrap = document.getElementById("outWrap");
-  wrap.classList.add("show");
-  // Version bar
+  document.getElementById("outWrap").classList.add("show");
   const bar = document.getElementById("verBar");
   bar.style.display = versions.length > 1 ? "flex" : "none";
   bar.innerHTML = versions.map((_,i) =>
     `<div class="ver-btn${i===currentVer?' active':''}" onclick="selectVer(${i})">v${i+1}</div>`
   ).join('');
-  // Post body
   document.getElementById("outBody").innerText = versions[currentVer];
   updateCount();
   renderPostActions("postActions");
 }
- 
-function selectVer(i) {
-  currentVer = i;
-  showOutput();
-}
- 
+
+function selectVer(i) { currentVer = i; showOutput(); }
+
 function updateCount() {
-  const n = document.getElementById("outBody").innerText.length;
+  const text = document.getElementById("outBody").innerText;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const chars = text.length;
   const el = document.getElementById("charCount");
-  el.textContent = n + " chars";
-  el.style.color = n > 3000 ? "#f87171" : n > 2500 ? "#fbbf24" : "#3a3a5a";
+  el.textContent = `${words} words · ${chars} chars`;
+  el.style.color = chars > 3000 ? "#f87171" : chars > 2500 ? "#fbbf24" : "#3a3a5a";
 }
- 
+
 function copyPost() {
   const text = document.getElementById("outBody").innerText;
   if (!text) { showToast("No post to copy!", "error"); return; }
   navigator.clipboard.writeText(text).then(() => {
     const btn = document.getElementById("copyBtn");
-    btn.textContent = "✓ Copied!";
-    btn.style.color = "#34d399";
-    btn.style.borderColor = "#34d399";
+    btn.textContent = "✓ Copied!"; btn.style.color="#34d399"; btn.style.borderColor="#34d399";
     showToast("✅ Copied to clipboard!", "success");
-    setTimeout(() => { btn.textContent = "⧉ Copy"; btn.style.color = ""; btn.style.borderColor = ""; }, 2000);
+    setTimeout(() => { btn.textContent="⧉ Copy"; btn.style.color=""; btn.style.borderColor=""; }, 2000);
   });
 }
- 
-// ─── POST TO LINKEDIN ───
+
+// ── POST TO LINKEDIN ──
 function renderPostActions(containerId) {
   const el = document.getElementById(containerId);
-  el.innerHTML = `
-    <button class="btn-li" id="postBtn-${containerId}" onclick="postToLinkedIn('${containerId}')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      Post to LinkedIn Now
-    </button>`;
+  if (!el) return;
+  el.innerHTML = `<button class="btn-li" id="postBtn-${containerId}" onclick="postToLinkedIn('${containerId}')">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    Post to LinkedIn Now
+  </button>`;
 }
- 
+
 async function postToLinkedIn(containerId) {
   const text = document.getElementById("outBody")?.innerText || document.getElementById("previewText")?.innerText || "";
   if (!text.trim()) { showToast("No post content!", "error"); return; }
- 
   const btn = document.getElementById("postBtn-" + containerId);
   if (btn) { btn.disabled = true; btn.innerHTML = '<div class="spinner-w"></div> Posting...'; }
   showToast("📤 Sending to LinkedIn...", "info");
- 
   try {
     const res = await fetch("/api/post", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: "POST", headers: {"Content-Type":"application/json"},
       body: JSON.stringify({ text })
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
- 
     const container = document.getElementById(containerId);
-    container.innerHTML = '<div class="btn-sent">✅ Posted to LinkedIn! Check your profile.</div>';
+    if (container) container.innerHTML = '<div class="btn-posted">✅ Posted to LinkedIn!</div>';
     showToast("✅ Posted to LinkedIn successfully!", "success");
+    addToHistory(text);
   } catch(e) {
     if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> Post to LinkedIn Now'; }
     showToast("❌ Failed: " + e.message, "error");
   }
 }
- 
-// ─── PREVIEW ───
+
+// ── HISTORY ──
+function addToHistory(text) {
+  history.unshift({ id: Date.now(), text, postedAt: new Date().toISOString() });
+  if (history.length > 100) history = history.slice(0, 100);
+  localStorage.setItem("li_history_v1", JSON.stringify(history));
+  renderHistory();
+}
+
+function clearHistory() {
+  if (!confirm("Clear all post history?")) return;
+  history = [];
+  localStorage.setItem("li_history_v1", JSON.stringify(history));
+  renderHistory();
+}
+
+function renderHistory() {
+  const el = document.getElementById("historyList");
+  if (!el) return;
+  if (history.length === 0) {
+    el.innerHTML = '<div class="empty"><div style="font-size:2rem;margin-bottom:8px">📰</div><div>No posts yet — posts appear here after you publish to LinkedIn.</div></div>';
+    return;
+  }
+  el.innerHTML = history.map((item, idx) => {
+    const d = new Date(item.postedAt);
+    const dateStr = d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) + " · " + d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
+    const words = item.text.trim().split(/\s+/).length;
+    return `
+      <div class="history-card">
+        <div class="history-text" id="ht-${item.id}">${escHtml(item.text)}</div>
+        <div class="history-meta">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="color:#34d399;font-weight:700">✅ Posted</span>
+            <span>${dateStr}</span>
+            <span>${words} words</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn-sm" onclick="expandHistory('${item.id}')">Read more</button>
+            <button class="btn-sm" onclick="reusePost(${idx})">↺ Reuse</button>
+            <button class="btn-red" onclick="deleteHistory(${item.id})">✕</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function expandHistory(id) {
+  const el = document.getElementById("ht-" + id);
+  el.classList.toggle("expanded");
+}
+
+function reusePost(idx) {
+  versions = [history[idx].text]; currentVer = 0;
+  showOutput();
+  switchTab('generate');
+  showToast("Post loaded — edit and repost!", "info");
+}
+
+function deleteHistory(id) {
+  history = history.filter(h => h.id !== id);
+  localStorage.setItem("li_history_v1", JSON.stringify(history));
+  renderHistory();
+}
+
+// ── PREVIEW ──
 function renderPreview() {
   const text = document.getElementById("outBody")?.innerText || "";
   if (text.trim()) {
@@ -476,30 +579,30 @@ function renderPreview() {
     document.getElementById("previewContent").style.display = "none";
   }
 }
- 
-// ─── BACKLOG ───
+
+// ── BACKLOG ──
 function saveBacklog() {
-  localStorage.setItem("li_backlog_v3", JSON.stringify(backlog));
+  localStorage.setItem("li_backlog_v4", JSON.stringify(backlog));
   renderBacklog();
 }
- 
+
 function updateSchedPreview() {
   const d = document.getElementById("newDate").value;
   const t = document.getElementById("newTime").value;
-  const el = document.getElementById("schedPreview");
-  el.textContent = d ? `📅 Will auto-post on ${fmtDate(new Date(d + "T" + t).toISOString())}` : "";
+  document.getElementById("schedPreview").textContent = d ? `📅 Will auto-post on ${fmtDate(new Date(d+"T"+t).toISOString())}` : "";
+  document.getElementById("addBtn").textContent = d ? "📅 Add & Schedule" : "+ Add to Backlog";
 }
- 
+
 function addToBacklog() {
   const topic = document.getElementById("newTopic").value.trim();
   if (!topic) { showToast("Please enter a topic.", "error"); return; }
   const date = document.getElementById("newDate").value;
   const time = document.getElementById("newTime").value || "09:00";
   const item = {
-    id: Date.now(), topic, tone: newTone, hook: newHook,
+    id: Date.now(), topic, tone: state.newTone, hook: state.newHook,
     note: document.getElementById("newNote").value.trim(),
     status: date ? "scheduled" : "pending",
-    scheduleAt: date ? new Date(date + "T" + time).toISOString() : null,
+    scheduleAt: date ? new Date(date+"T"+time).toISOString() : null,
     generatedPost: null, createdAt: new Date().toISOString()
   };
   backlog.unshift(item);
@@ -509,64 +612,42 @@ function addToBacklog() {
   document.getElementById("newDate").value = "";
   document.getElementById("newTime").value = "09:00";
   document.getElementById("schedPreview").textContent = "";
+  document.getElementById("addBtn").textContent = "+ Add to Backlog";
   showToast(date ? `📅 Scheduled for ${fmtDate(item.scheduleAt)}` : "📋 Added to backlog!", "success");
 }
- 
+
 async function generateFromBacklog(id) {
   const item = backlog.find(b => b.id === id);
   if (!item) return;
-  generatingId = id;
-  renderBacklog();
- 
-  // Switch to generate tab and pre-fill
+  generatingId = id; renderBacklog();
   document.getElementById("topic").value = item.topic;
-  currentTone = item.tone;
-  currentHook = item.hook || "Bold statement";
-  renderTags("toneGroup", TONES, currentTone, v => { currentTone = v; renderTags("toneGroup", TONES, currentTone, arguments.callee); });
-  renderTags("hookGroup", HOOKS, currentHook, v => { currentHook = v; renderTags("hookGroup", HOOKS, currentHook, arguments.callee); });
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.nav-btn')[1].classList.add('active');
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('tab-generate').classList.add('active');
- 
+  state.tone = item.tone; state.hook = item.hook || "Bold statement";
+  buildTags("toneGroup", TONES, "tone");
+  buildTags("hookGroup", HOOKS, "hook");
+  switchTab('generate');
   startLoading();
   try {
     const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ topic: item.topic, tone: item.tone, hook: item.hook || "Bold statement", length: "medium", hashtags: "5", sfctx: "" })
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ topic: item.topic, tone: item.tone, hook: item.hook||"Bold statement", lengthInstruction: "~250 words", hashtags: "5", sfctx: "" })
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
- 
-    versions = [data.post]; currentVer = 0;
-    showOutput();
- 
-    // Save back to backlog
+    versions = [data.post]; currentVer = 0; showOutput();
     const idx = backlog.findIndex(b => b.id === id);
-    if (idx >= 0) {
-      backlog[idx].generatedPost = data.post;
-      if (backlog[idx].scheduleAt) backlog[idx].status = "scheduled";
-      else backlog[idx].status = "posted";
-      saveBacklog();
-    }
+    if (idx >= 0) { backlog[idx].generatedPost = data.post; backlog[idx].status = backlog[idx].scheduleAt ? "scheduled" : "posted"; saveBacklog(); }
   } catch(e) { showToast("❌ Error: " + e.message, "error"); }
   finally { generatingId = null; stopLoading(); renderBacklog(); }
 }
- 
+
 async function sendNow(id, isOverride) {
   const item = backlog.find(b => b.id === id);
   if (!item) return;
- 
   let text = item.generatedPost;
   if (!text) {
     showToast("✦ Generating post first...", "info");
     try {
-      const res = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic: item.topic, tone: item.tone, hook: item.hook || "Bold statement", length: "medium", hashtags: "5", sfctx: "" })
-      });
+      const res = await fetch("/api/generate", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({topic:item.topic,tone:item.tone,hook:item.hook||"Bold statement",lengthInstruction:"~250 words",hashtags:"5",sfctx:""}) });
       const data = await res.json();
       if (data.error) throw new Error(data.error);
       text = data.post;
@@ -574,151 +655,104 @@ async function sendNow(id, isOverride) {
       if (idx >= 0) backlog[idx].generatedPost = text;
     } catch(e) { showToast("❌ Generate failed: " + e.message, "error"); return; }
   }
- 
-  if (isOverride) showToast("📤 Overriding schedule — sending now...", "info");
-  else showToast("📤 Sending to LinkedIn...", "info");
- 
+  showToast(isOverride ? "📤 Overriding schedule..." : "📤 Sending to LinkedIn...", "info");
   try {
-    const res = await fetch("/api/post", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text })
-    });
+    const res = await fetch("/api/post", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text}) });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
- 
     const idx = backlog.findIndex(b => b.id === id);
     if (idx >= 0) { backlog[idx].status = "posted"; backlog[idx].generatedPost = text; }
     saveBacklog();
+    addToHistory(text);
     showToast(isOverride ? "✅ Sent! Schedule cancelled." : "✅ Posted to LinkedIn!", "success");
   } catch(e) { showToast("❌ Send failed: " + e.message, "error"); }
 }
- 
-function deleteItem(id) {
-  backlog = backlog.filter(b => b.id !== id);
-  saveBacklog();
-}
- 
-function toggleExpand(id) {
-  expandedId = expandedId === id ? null : id;
-  renderBacklog();
-}
- 
+
+function deleteItem(id) { backlog = backlog.filter(b => b.id !== id); saveBacklog(); }
+
+function toggleExpand(id) { expandedId = expandedId === id ? null : id; renderBacklog(); }
+
 function updateSchedule(id, date, time) {
   const idx = backlog.findIndex(b => b.id === id);
   if (idx < 0) return;
-  backlog[idx].scheduleAt = date ? new Date(date + "T" + (time||"09:00")).toISOString() : null;
+  backlog[idx].scheduleAt = date ? new Date(date+"T"+(time||"09:00")).toISOString() : null;
   backlog[idx].status = date ? (backlog[idx].generatedPost ? "scheduled" : "pending") : "pending";
   saveBacklog();
 }
- 
+
 function renderBacklog() {
-  const pending = backlog.filter(b => b.status === "pending").length;
-  const scheduled = backlog.filter(b => b.status === "scheduled").length;
-  const done = backlog.filter(b => b.status === "sent" || b.status === "done" || b.status === "posted").length;
- 
-  // Badge
-  const total = pending + scheduled;
-  const badge = document.getElementById("backlogBadge");
-  badge.style.display = total > 0 ? "inline-flex" : "none";
-  badge.textContent = total;
- 
-  // Stats
-  document.getElementById("backlogStats").innerHTML =
-    `<span>📋 ${pending} pending</span><span>📅 ${scheduled} scheduled</span><span>✅ ${done} posted</span>`;
- 
-  // Update add button label
-  const addBtn = document.getElementById("addBtn");
-  if (addBtn) addBtn.textContent = document.getElementById("newDate")?.value ? "📅 Add & Schedule" : "+ Add to Backlog";
- 
+  const pending = backlog.filter(b => b.status==="pending").length;
+  const scheduled = backlog.filter(b => b.status==="scheduled").length;
+  const posted = backlog.filter(b => b.status==="posted"||b.status==="sent"||b.status==="done").length;
+  document.getElementById("backlogStats").innerHTML = `<span>📋 ${pending} pending</span><span>📅 ${scheduled} scheduled</span><span>✅ ${posted} posted</span>`;
   if (backlog.length === 0) {
-    document.getElementById("backlogList").innerHTML = '<div class="empty"><div style="font-size:2rem;margin-bottom:8px">📋</div><div>No topics yet — add your first idea above!</div></div>';
+    document.getElementById("backlogList").innerHTML = '<div class="empty"><div style="font-size:2rem;margin-bottom:8px">📋</div><div>No topics yet!</div></div>';
     return;
   }
- 
   document.getElementById("backlogList").innerHTML = backlog.map(item => {
-    const isDone = item.status === "sent" || item.status === "done" || item.status === "posted";
+    const isPosted = item.status==="posted"||item.status==="sent"||item.status==="done";
     const isExpanded = expandedId === item.id;
+    const isScheduled = item.status==="scheduled";
     const isGenerating = generatingId === item.id;
     const pillColor = STATUS_COLOR[item.status] || "#666";
-    const isScheduled = item.status === "scheduled";
- 
-    return `
-      <div class="card ${isScheduled?'scheduled':''} ${isDone?'done':''}">
-        <div class="card-head">
-          <div style="flex:1" onclick="toggleExpand(${item.id})">
-            <div class="card-topic">${escHtml(item.topic)}</div>
-            <div class="card-meta">
-              <span class="pill" style="background:${pillColor}20;color:${pillColor};border:1px solid ${pillColor}40">${item.status}</span>
-              <span>${item.tone}</span>
-              ${item.scheduleAt ? `<span style="color:#4f8ef7">📅 ${fmtDate(item.scheduleAt)}</span>` : ""}
-              ${item.note ? `<span>· ${escHtml(item.note)}</span>` : ""}
-            </div>
-          </div>
-          <div class="card-acts">
-            ${!isDone ? `<button class="btn-purple" onclick="generateFromBacklog(${item.id})" ${isGenerating?'disabled':''}>
-              ${isGenerating ? '...' : '✦ Generate'}
-            </button>` : ""}
-            ${item.status !== "sent" && item.status !== "done" && item.status !== "posted" ? `
-              <button class="btn-green" onclick="sendNow(${item.id}, ${isScheduled})" style="${isScheduled?'border-color:#34d399;font-weight:700':''}">
-                ${isScheduled ? '▶ Send now (override)' : '▶ Send now'}
-              </button>` : ""}
-            <button class="btn-red" onclick="deleteItem(${item.id})">✕</button>
+    return `<div class="card ${isScheduled?'scheduled':''} ${isPosted?'posted-card':''}">
+      <div class="card-head">
+        <div style="flex:1" onclick="toggleExpand(${item.id})">
+          <div class="card-topic">${escHtml(item.topic)}</div>
+          <div class="card-meta">
+            <span class="pill" style="background:${pillColor}20;color:${pillColor};border:1px solid ${pillColor}40">${item.status}</span>
+            <span>${item.tone}</span>
+            ${item.scheduleAt ? `<span style="color:#4f8ef7">📅 ${fmtDate(item.scheduleAt)}</span>` : ""}
+            ${item.note ? `<span>· ${escHtml(item.note)}</span>` : ""}
           </div>
         </div>
-        <div class="expanded ${isExpanded?'show':''}">
-          ${item.generatedPost
-            ? `<div class="generated-preview">${escHtml(item.generatedPost)}</div>`
-            : `<div style="font-size:0.72rem;color:#5a5a7a;margin-bottom:10px;font-style:italic">No post generated yet — click ✦ Generate</div>`
-          }
-          ${!isDone ? `
-            <div class="reschedule-box">
-              <label style="color:#4f8ef7;font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;display:block">📅 Change schedule</label>
-              <div class="grid2">
-                <div><label>Date</label>
-                  <input type="date" style="color-scheme:dark;font-size:0.78rem" min="${TODAY}"
-                    value="${item.scheduleAt ? new Date(item.scheduleAt).toISOString().split('T')[0] : ''}"
-                    onchange="updateSchedule(${item.id}, this.value, document.getElementById('time-${item.id}')?.value)">
-                </div>
-                <div><label>Time</label>
-                  <input type="time" id="time-${item.id}" style="color-scheme:dark;font-size:0.78rem"
-                    value="${item.scheduleAt ? new Date(item.scheduleAt).toLocaleTimeString('en-US',{hour12:false,hour:'2-digit',minute:'2-digit'}) : '09:00'}"
-                    onchange="updateSchedule(${item.id}, document.querySelector('[min=${TODAY}]')?.value, this.value)">
-                </div>
-              </div>
-            </div>` : ""}
+        <div class="card-acts">
+          ${!isPosted ? `<button class="btn-purple" onclick="generateFromBacklog(${item.id})" ${isGenerating?'disabled':''}>${isGenerating?'...':'✦ Generate'}</button>` : ""}
+          ${!isPosted ? `<button class="btn-green" style="${isScheduled?'border-color:#34d399;font-weight:700':''}" onclick="sendNow(${item.id},${isScheduled})">${isScheduled?'▶ Send now (override)':'▶ Send now'}</button>` : ""}
+          <button class="btn-red" onclick="deleteItem(${item.id})">✕</button>
         </div>
-      </div>`;
+      </div>
+      <div class="expanded ${isExpanded?'show':''}">
+        ${item.generatedPost ? `<div class="generated-preview">${escHtml(item.generatedPost)}</div>` : `<div style="font-size:0.72rem;color:#5a5a7a;margin-bottom:10px;font-style:italic">No post generated yet</div>`}
+        ${!isPosted ? `<div class="reschedule-box">
+          <label style="color:#4f8ef7;font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;display:block">📅 Change schedule</label>
+          <div class="grid2">
+            <div><label>Date</label><input type="date" style="color-scheme:dark;font-size:0.78rem" min="${TODAY}" value="${item.scheduleAt?new Date(item.scheduleAt).toISOString().split('T')[0]:''}" oninput="updateSchedule(${item.id},this.value,document.getElementById('time-${item.id}')?.value)"></div>
+            <div><label>Time</label><input type="time" id="time-${item.id}" style="color-scheme:dark;font-size:0.78rem" value="${item.scheduleAt?new Date(item.scheduleAt).toLocaleTimeString('en-US',{hour12:false,hour:'2-digit',minute:'2-digit'}):'09:00'}" oninput="updateSchedule(${item.id},document.querySelector('[min=${TODAY}]')?.value,this.value)"></div>
+          </div>
+        </div>` : ""}
+      </div>
+    </div>`;
   }).join('');
 }
- 
-// ─── SCHEDULE TIMER ───
+
+// ── SCHEDULE TIMER ──
 function startScheduleTimer() {
   setInterval(async () => {
     const now = new Date();
     let changed = false;
     for (const item of backlog) {
-      if (item.status === "scheduled" && item.generatedPost && new Date(item.scheduleAt) <= now) {
+      if (item.status==="scheduled" && item.generatedPost && new Date(item.scheduleAt)<=now) {
         try {
-          await fetch("/api/post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: item.generatedPost }) });
+          await fetch("/api/post",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:item.generatedPost})});
           item.status = "posted"; changed = true;
+          addToHistory(item.generatedPost);
         } catch { item.status = "failed"; changed = true; }
       }
     }
     if (changed) { saveBacklog(); showToast("📬 Scheduled post sent to LinkedIn!", "success"); }
   }, 60000);
 }
- 
-// ─── UTILS ───
+
+// ── UTILS ──
 function fmtDate(iso) {
   const d = new Date(iso);
-  return d.toLocaleDateString("en-US", {month:"short",day:"numeric"}) + " " + d.toLocaleTimeString("en-US", {hour:"2-digit",minute:"2-digit"});
+  return d.toLocaleDateString("en-US",{month:"short",day:"numeric"}) + " " + d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
 }
- 
 function escHtml(str) {
   return (str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
- 
+
 init();
 </script>
 </body>

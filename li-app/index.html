@@ -271,7 +271,7 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 
 <!-- IDEAS TAB -->
 <div id="tab-ideas" class="panel active">
-  <div class="sec-title">💡 Weekly Post Ideas</div>
+  <div class="sec-title">💡 Weekly Post Ideas <span id="ideasWeek" style="color:#4f8ef7"></span></div>
   <div style="font-size:0.72rem;color:#7a7a9a;line-height:1.6;margin-bottom:12px">
     Claude checks what is trending in RevOps and CRM this week and combines it with your positioning and your own backlog and posts. Pick the ideas you like and schedule them for next week.
   </div>
@@ -1037,12 +1037,16 @@ function renderIdeas() {
   if (f && !f.value) f.value = getFocus();
   const st = document.getElementById("ideasStatus");
   const list = document.getElementById("ideasList");
+  const wk = k => "Week " + String(k).split("-W")[1];
+  document.getElementById("ideasWeek").textContent = "· " + wk(weekKey());
   if (!ideasData || !ideasData.ideas || !ideasData.ideas.length) {
     st.textContent = "";
     list.innerHTML = '<div class="empty"><div style="font-size:2rem;margin-bottom:8px">💡</div><div>No ideas yet. Click the button above.</div></div>';
     return;
   }
-  st.textContent = "Updated " + fmtDate(ideasData.at) + (ideasData.usedSearch ? " · based on this week's web trends" : " · live web trends were not available, ideas are based on your focus only");
+  const old = ideasData.week !== weekKey();
+  st.style.color = old ? "#fbbf24" : "#5a5a7a";
+  st.textContent = (old ? "⚠ These ideas are from " + wk(ideasData.week) + ". Click the button for this week's ideas. · " : "Ideas for " + wk(ideasData.week) + " · ") + "Updated " + fmtDate(ideasData.at) + (ideasData.usedSearch ? " · based on this week's web trends" : " · live web trends were not available, ideas are based on your focus only");
   const mon = nextMondayStr();
   list.innerHTML = ideasData.ideas.map((it, i) => `<div class="card">
       <div class="card-topic" style="margin-bottom:6px">${escHtml(it.topic)}</div>

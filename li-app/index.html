@@ -476,9 +476,10 @@ function showOutput() {
   ).join('');
   document.getElementById("outBody").innerText = versions[currentVer];
   // Show image section and auto-fill DALL-E prompt
-  document.getElementById("imgSection").classList.add("show");
+  document.getElementById("imgSection")?.classList.add("show");
   const topicVal = document.getElementById("topic").value.trim();
-  if (topicVal) document.getElementById("dallePrompt").value = topicVal;
+  const dp = document.getElementById("dallePrompt");
+  if (topicVal && dp) dp.value = topicVal;
   updateCount();
   renderPostActions("postActions");
 }

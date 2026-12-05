@@ -79,7 +79,7 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 .card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.65rem;color:#5a5a7a}
 .expanded{margin-top:10px;border-top:1px solid #1e1e32;padding-top:10px;display:none}
 .expanded.show{display:block}
-.generated-preview{background:#0d0d14;border-radius:8px;padding:10px;font-size:0.78rem;color:#c0c0d8;line-height:1.65;white-space:pre-wrap;max-height:150px;overflow-y:auto;margin-bottom:10px}
+.generated-preview{background:#0d0d14;border-radius:8px;padding:10px;font-size:0.78rem;color:#c0c0d8;line-height:1.65;white-space:pre-wrap;margin-bottom:10px}
 .reschedule-box{background:rgba(79,142,247,0.05);border:1px solid #1e1e32;border-radius:8px;padding:10px}
 .empty{text-align:center;padding:50px 20px;color:#3a5a5a}
 .backlog-stats{display:flex;gap:10px;font-size:0.7rem;color:#5a5a7a}
@@ -145,14 +145,15 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 </div>
 
 <div class="nav">
-  <div class="nav-btn active" id="nav-backlog" onclick="switchTab('backlog')">📋 Backlog</div>
-  <div class="nav-btn" id="nav-generate" onclick="switchTab('generate')">✦ Generate</div>
-  <div class="nav-btn" id="nav-history" onclick="switchTab('history')">📰 History</div>
+  <div class="nav-btn active" id="nav-ideas" onclick="switchTab('ideas')">💡 Ideas<span id="ideasDot" style="display:none;color:#fbbf24;margin-left:4px">●</span></div>
+  <div class="nav-btn" id="nav-backlog" onclick="switchTab('backlog')">📋 Backlog</div>
   <div class="nav-btn" id="nav-preview" onclick="switchTab('preview')">◈ Preview</div>
+  <div class="nav-btn" id="nav-history" onclick="switchTab('history')">📰 History</div>
 </div>
 
 <!-- BACKLOG TAB -->
-<div id="tab-backlog" class="panel active">
+<div id="tab-backlog" class="panel">
+  <button class="btn-purple" style="width:100%;padding:11px;margin-bottom:16px;font-size:0.78rem" onclick="switchTab('generate')">✦ Write or generate a post now (full editor)</button>
   <div class="sec-title">+ New Topic</div>
   <div class="add-card">
     <div class="field">
@@ -192,6 +193,7 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 
 <!-- GENERATE TAB -->
 <div id="tab-generate" class="panel">
+  <button class="btn-sm" style="margin-bottom:14px" onclick="switchTab('backlog')">← Back to Backlog</button>
   <div class="field">
     <label>What's this post about?</label>
     <textarea id="topic" rows="3" placeholder="e.g. Why modern companies need a Salesforce PM..."></textarea>
@@ -255,7 +257,31 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
     <div class="out-body" id="outBody" contenteditable="true" oninput="updateCount()"></div>
     <div class="out-foot"><span id="charCount">0 chars</span></div>
     <div class="out-actions" id="postActions"></div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1e1e32">
+      <div style="font-size:0.62rem;color:#5a5a7a;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Or keep it in your Backlog</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="date" id="edDate" style="color-scheme:dark;width:auto;padding:5px 8px;font-size:0.72rem">
+        <input type="time" id="edTime" value="09:00" style="color-scheme:dark;width:auto;padding:5px 8px;font-size:0.72rem">
+        <button class="btn-purple" onclick="saveEditorToBacklog(true)">📅 Save & schedule</button>
+        <button class="btn-sm" onclick="saveEditorToBacklog(false)">📋 Save to backlog</button>
+      </div>
+    </div>
   </div>
+</div>
+
+<!-- IDEAS TAB -->
+<div id="tab-ideas" class="panel active">
+  <div class="sec-title">💡 Weekly Post Ideas</div>
+  <div style="font-size:0.72rem;color:#7a7a9a;line-height:1.6;margin-bottom:12px">
+    Claude checks what is trending in RevOps and CRM this week and combines it with your positioning and your own backlog and posts. Pick the ideas you like and schedule them for next week.
+  </div>
+  <div class="field">
+    <label>Your positioning and focus (edit anytime)</label>
+    <textarea id="ideasFocus" rows="4" oninput="saveFocus()"></textarea>
+  </div>
+  <button class="btn-li" id="ideasBtn" onclick="generateIdeas()" style="margin-bottom:6px">💡 Get this week's ideas</button>
+  <div id="ideasStatus" style="font-size:0.68rem;color:#5a5a7a;margin-bottom:14px"></div>
+  <div id="ideasList"></div>
 </div>
 
 <!-- HISTORY TAB -->
@@ -269,6 +295,10 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 
 <!-- PREVIEW TAB -->
 <div id="tab-preview" class="panel">
+  <div class="field">
+    <label>Post to preview</label>
+    <select id="previewPick" onchange="pickPreview(this.value)" style="width:100%"></select>
+  </div>
   <div id="previewEmpty" class="empty">
     <div style="font-size:2.5rem;margin-bottom:10px">📝</div>
     <div>Generate a post first, then preview it here.</div>
@@ -316,6 +346,7 @@ let backlog = JSON.parse(localStorage.getItem("li_backlog_v4") || "[]");
 let history = JSON.parse(localStorage.getItem("li_history_v1") || "[]");
 let loadingInterval = null;
 let expandedId = null;
+let linkedBacklogId = null; // backlog item currently open in the Generate tab
 let generatingId = null;
 
 // ── INIT ──
@@ -326,6 +357,7 @@ function init() {
   buildTags("newHookGroup", HOOKS, "newHook", true);
   renderBacklog();
   renderHistory();
+  renderIdeas();
   startScheduleTimer();
 }
 
@@ -354,11 +386,12 @@ function getPostText() {
 function switchTab(name) {
   getPostText(); // snapshot line breaks before the Generate panel is hidden
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('nav-' + name).classList.add('active');
+  document.getElementById('nav-' + (name === 'generate' ? 'backlog' : name)).classList.add('active');
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   if (name === 'preview') renderPreview();
   if (name === 'history') renderHistory();
+  if (name === 'ideas') renderIdeas();
 }
 
 // ── TOAST ──
@@ -444,7 +477,7 @@ async function generate(addVersion) {
     const data = await res.json();
     if (data.error) throw new Error(data.error);
     if (addVersion) { versions.push(data.post); currentVer = versions.length - 1; }
-    else { versions = [data.post]; currentVer = 0; }
+    else { versions = [data.post]; currentVer = 0; linkedBacklogId = null; }
     showOutput();
   } catch(e) { showToast("❌ Error: " + e.message, "error"); }
   finally { stopLoading(); }
@@ -493,6 +526,19 @@ function updateCount() {
   const el = document.getElementById("charCount");
   el.textContent = `${words} words · ${chars} chars`;
   el.style.color = chars > 3000 ? "#f87171" : chars > 2500 ? "#fbbf24" : "#3a3a5a";
+  syncLinkedBacklog(text);
+}
+
+// Keep the backlog item in step with the version shown (and edited) in the Generate tab
+function syncLinkedBacklog(text) {
+  if (!linkedBacklogId || !text.trim()) return;
+  const it = backlog.find(b => b.id === linkedBacklogId);
+  if (!it || it.status === "posted") return;
+  if (it.generatedPost === text && it.generatedVer === currentVer + 1 && it.versionTotal === versions.length) return;
+  it.generatedPost = text;
+  it.generatedVer = currentVer + 1;
+  it.versionTotal = versions.length;
+  saveBacklog();
 }
 
 function copyPost() {
@@ -517,7 +563,8 @@ function renderPostActions(containerId) {
 }
 
 async function postToLinkedIn(containerId) {
-  const text = getPostText() || document.getElementById("previewText")?.textContent || "";
+  const fromPreview = containerId === "previewPostActions";
+  const text = fromPreview ? (document.getElementById("previewText")?.textContent || "") : getPostText();
   if (!text.trim()) { showToast("No post content!", "error"); return; }
   const btn = document.getElementById("postBtn-" + containerId);
   if (btn) { btn.disabled = true; btn.innerHTML = '<div class="spinner-w"></div> Posting...'; }
@@ -533,6 +580,10 @@ async function postToLinkedIn(containerId) {
     if (container) container.innerHTML = '<div class="btn-posted">✅ Posted to LinkedIn!</div>';
     showToast("✅ Posted to LinkedIn successfully!", "success");
     addToHistory(text);
+    // If this post came from the backlog, mark it posted so the scheduler never sends it twice
+    const linkedId = fromPreview ? (previewSource !== "editor" ? Number(previewSource) : linkedBacklogId) : linkedBacklogId;
+    const linked = linkedId && backlog.find(b => b.id === linkedId);
+    if (linked) { linked.status = "posted"; linked.generatedPost = text; saveBacklog(); }
   } catch(e) {
     if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> Post to LinkedIn Now'; }
     showToast("❌ Failed: " + e.message, "error");
@@ -603,13 +654,25 @@ function deleteHistory(id) {
 }
 
 // ── PREVIEW ──
+let previewSource = "editor";
+function pickPreview(v) { previewSource = v; renderPreview(); }
+
 function renderPreview() {
-  const text = getPostText();
+  const editorText = getPostText();
+  const sel = document.getElementById("previewPick");
+  const items = backlog.filter(b => b.generatedPost);
+  if (previewSource !== "editor" && !items.find(b => String(b.id) === String(previewSource))) previewSource = "editor";
+  sel.innerHTML = `<option value="editor">Post in the editor${editorText.trim() ? "" : " (empty)"}</option>` +
+    items.map(b => `<option value="${b.id}" ${String(b.id)===String(previewSource)?"selected":""}>${b.status==="posted"?"✅ ":b.status==="scheduled"?"📅 ":""}${escHtml(b.topic.slice(0,60))}</option>`).join("");
+  sel.value = previewSource;
+  const src = previewSource === "editor" ? null : items.find(b => String(b.id) === String(previewSource));
+  const text = src ? src.generatedPost : editorText;
   if (text.trim()) {
     document.getElementById("previewEmpty").style.display = "none";
     document.getElementById("previewContent").style.display = "block";
     document.getElementById("previewText").textContent = text;
-    renderPostActions("previewPostActions");
+    if (src && src.status === "posted") document.getElementById("previewPostActions").innerHTML = '<div class="btn-posted">✅ Already posted</div>';
+    else renderPostActions("previewPostActions");
   } else {
     document.getElementById("previewEmpty").style.display = "block";
     document.getElementById("previewContent").style.display = "none";
@@ -665,13 +728,14 @@ async function generateFromBacklog(id) {
   try {
     const res = await fetch("/api/generate", {
       method: "POST", headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({ topic: item.topic, tone: item.tone, hook: item.hook||"Bold statement", lengthInstruction: "~250 words", hashtags: "5", sfctx: "" })
+      body: JSON.stringify({ topic: item.topic, tone: item.tone, hook: item.hook||"Bold statement", lengthInstruction: getLengthInstruction(), hashtags: "5", sfctx: "" })
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
+    linkedBacklogId = id;
     versions = [data.post]; currentVer = 0; showOutput();
     const idx = backlog.findIndex(b => b.id === id);
-    if (idx >= 0) { backlog[idx].generatedPost = data.post; backlog[idx].status = backlog[idx].scheduleAt ? "scheduled" : "posted"; saveBacklog(); }
+    if (idx >= 0) { backlog[idx].generatedPost = data.post; backlog[idx].status = backlog[idx].scheduleAt ? "scheduled" : "pending"; saveBacklog(); }
   } catch(e) { showToast("❌ Error: " + e.message, "error"); }
   finally { generatingId = null; stopLoading(); renderBacklog(); }
 }
@@ -683,7 +747,7 @@ async function sendNow(id, isOverride) {
   if (!text) {
     showToast("✦ Generating post first...", "info");
     try {
-      const res = await fetch("/api/generate", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({topic:item.topic,tone:item.tone,hook:item.hook||"Bold statement",lengthInstruction:"~250 words",hashtags:"5",sfctx:""}) });
+      const res = await fetch("/api/generate", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({topic:item.topic,tone:item.tone,hook:item.hook||"Bold statement",lengthInstruction:getLengthInstruction(),hashtags:"5",sfctx:""}) });
       const data = await res.json();
       if (data.error) throw new Error(data.error);
       text = data.post;
@@ -738,6 +802,8 @@ function renderBacklog() {
           <div class="card-meta">
             <span class="pill" style="background:${pillColor}20;color:${pillColor};border:1px solid ${pillColor}40">${item.status}</span>
             <span>${item.tone}</span>
+            ${item.generatedPost && item.versionTotal > 1 ? `<span style="color:#a78bfa">📌 v${item.generatedVer} of ${item.versionTotal} will be sent</span>` : ""}
+            ${isScheduled && !item.generatedPost ? `<span style="color:#fbbf24">⚠ Click Generate and review the post, or it will not be sent</span>` : ""}
             ${item.scheduleAt ? `<span style="color:#4f8ef7">📅 ${fmtDate(item.scheduleAt)}</span>` : ""}
             ${item.note ? `<span>· ${escHtml(item.note)}</span>` : ""}
           </div>
@@ -880,6 +946,138 @@ function removeImageRef() {
   showToast("Image reference removed.", "info");
 }
 
+// ── EDITOR → BACKLOG ──
+function saveEditorToBacklog(schedule) {
+  const text = getPostText().trim();
+  if (!text) { showToast("Generate or write a post first.", "error"); return; }
+  const date = schedule ? document.getElementById("edDate").value : "";
+  const time = document.getElementById("edTime").value || "09:00";
+  if (schedule && !date) { showToast("Pick a date first.", "error"); return; }
+  const scheduleAt = date ? new Date(date + "T" + time).toISOString() : null;
+  let it = linkedBacklogId && backlog.find(b => b.id === linkedBacklogId && b.status !== "posted");
+  if (it) {
+    it.generatedPost = text; it.generatedVer = currentVer + 1; it.versionTotal = versions.length;
+    it.scheduleAt = scheduleAt || it.scheduleAt;
+    it.status = it.scheduleAt ? "scheduled" : "pending";
+  } else {
+    const topic = document.getElementById("topic").value.trim() || text.slice(0, 80);
+    it = { id: Date.now(), topic, tone: state.tone, hook: state.hook, note: "From editor",
+      status: scheduleAt ? "scheduled" : "pending", scheduleAt, generatedPost: text,
+      createdAt: new Date().toISOString() };
+    backlog.unshift(it);
+    linkedBacklogId = it.id;
+  }
+  saveBacklog();
+  showToast(scheduleAt ? `📅 Scheduled for ${fmtDate(it.scheduleAt)}` : "📋 Saved to backlog!", "success");
+}
+
+// ── IDEAS ──
+const DEFAULT_FOCUS = "Goal: position myself for Head of / Lead roles in Revenue Operations and CRM.\nAudience: RevOps, sales and finance leaders in B2B SaaS and life sciences.\nThemes: RevOps function design, forecasting and pipeline governance, CRM and Salesforce ownership, AI and Agentforce in RevOps, vendor and budget management, system migrations.";
+let ideasData = null;
+try { ideasData = JSON.parse(localStorage.getItem("li_ideas_v1") || "null"); } catch(e) {}
+
+function weekKey(d) {
+  d = d || new Date();
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return t.getUTCFullYear() + "-W" + Math.ceil(((t - y) / 86400000 + 1) / 7);
+}
+
+function nextMondayStr() {
+  const d = new Date();
+  d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7));
+  const pad = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+
+function getFocus() {
+  try { return localStorage.getItem("li_focus_v1") || DEFAULT_FOCUS; } catch(e) { return DEFAULT_FOCUS; }
+}
+function saveFocus() {
+  try { localStorage.setItem("li_focus_v1", document.getElementById("ideasFocus").value); } catch(e) {}
+}
+
+function checkWeeklyIdeas() {
+  const stale = !ideasData || ideasData.week !== weekKey();
+  document.getElementById("ideasDot").style.display = stale ? "inline" : "none";
+  if (stale) showToast("💡 New week! Get fresh post ideas in the Ideas tab.", "info");
+}
+
+function saveIdeas() {
+  try { localStorage.setItem("li_ideas_v1", JSON.stringify(ideasData)); } catch(e) {}
+}
+
+async function generateIdeas() {
+  const btn = document.getElementById("ideasBtn");
+  btn.disabled = true; btn.textContent = "Researching this week's trends...";
+  try {
+    const res = await fetch("/api/ideas", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        focus: document.getElementById("ideasFocus").value.trim(),
+        today: new Date().toISOString().slice(0, 10),
+        recentTopics: backlog.slice(0, 15).map(b => b.topic),
+        recentPosts: history.slice(0, 5).map(h => h.text.slice(0, 160))
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    ideasData = { week: weekKey(), at: new Date().toISOString(), usedSearch: data.usedSearch, ideas: data.ideas };
+    saveIdeas();
+    document.getElementById("ideasDot").style.display = "none";
+    renderIdeas();
+  } catch(e) { showToast("❌ Ideas failed: " + e.message, "error"); }
+  finally { btn.disabled = false; btn.textContent = "💡 Get this week's ideas"; }
+}
+
+function renderIdeas() {
+  const f = document.getElementById("ideasFocus");
+  if (f && !f.value) f.value = getFocus();
+  const st = document.getElementById("ideasStatus");
+  const list = document.getElementById("ideasList");
+  if (!ideasData || !ideasData.ideas || !ideasData.ideas.length) {
+    st.textContent = "";
+    list.innerHTML = '<div class="empty"><div style="font-size:2rem;margin-bottom:8px">💡</div><div>No ideas yet. Click the button above.</div></div>';
+    return;
+  }
+  st.textContent = "Updated " + fmtDate(ideasData.at) + (ideasData.usedSearch ? " · based on this week's web trends" : " · live web trends were not available, ideas are based on your focus only");
+  const mon = nextMondayStr();
+  list.innerHTML = ideasData.ideas.map((it, i) => `<div class="card">
+      <div class="card-topic" style="margin-bottom:6px">${escHtml(it.topic)}</div>
+      <div style="font-size:0.72rem;color:#9a9ab8;line-height:1.55;margin-bottom:8px">${escHtml(it.why || "")}</div>
+      <div class="card-meta" style="margin-bottom:10px"><span>${escHtml(it.tone || "")}</span><span>· ${escHtml(it.hook || "")}</span></div>
+      ${it.added ? '<div class="btn-posted">✅ Added to backlog</div>' : `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="date" id="ideaDate-${i}" value="${mon}" style="color-scheme:dark;width:auto;padding:5px 8px;font-size:0.72rem">
+        <input type="time" id="ideaTime-${i}" value="09:00" style="color-scheme:dark;width:auto;padding:5px 8px;font-size:0.72rem">
+        <button class="btn-purple" onclick="addIdea(${i}, true)">📅 Add & schedule</button>
+        <button class="btn-sm" onclick="addIdea(${i}, false)">+ Backlog only</button>
+      </div>`}
+    </div>`).join("");
+}
+
+function addIdea(i, schedule) {
+  const it = ideasData.ideas[i];
+  if (!it) return;
+  const date = schedule ? document.getElementById("ideaDate-" + i).value : "";
+  const time = schedule ? (document.getElementById("ideaTime-" + i).value || "09:00") : "";
+  if (schedule && !date) { showToast("Pick a date first.", "error"); return; }
+  const item = {
+    id: Date.now(), topic: it.topic,
+    tone: TONES.includes(it.tone) ? it.tone : "Thought leadership",
+    hook: HOOKS.includes(it.hook) ? it.hook : "Bold statement",
+    note: "From weekly ideas",
+    status: date ? "scheduled" : "pending",
+    scheduleAt: date ? new Date(date + "T" + time).toISOString() : null,
+    generatedPost: null, createdAt: new Date().toISOString()
+  };
+  backlog.unshift(item);
+  saveBacklog();
+  it.added = true; saveIdeas(); renderIdeas();
+  showToast(date ? `📅 Scheduled for ${fmtDate(item.scheduleAt)}` : "📋 Added to backlog!", "success");
+}
+
 // ── UTILS ──
 function fmtDate(iso) {
   const d = new Date(iso);
@@ -890,6 +1088,7 @@ function escHtml(str) {
 }
 
 init();
+checkWeeklyIdeas();
 </script>
 </body>
 </html>

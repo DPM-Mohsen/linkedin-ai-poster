@@ -1,8 +1,12 @@
 {
+  "functions": {
+    "api/ideas.js": { "maxDuration": 60 }
+  },
   "rewrites": [
     { "source": "/api/generate", "destination": "/api/generate.js" },
     { "source": "/api/post", "destination": "/api/post.js" },
     { "source": "/api/image", "destination": "/api/image.js" },
+    { "source": "/api/ideas", "destination": "/api/ideas.js" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

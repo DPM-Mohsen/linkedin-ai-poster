@@ -295,34 +295,8 @@ textarea:focus,select:focus,input:focus{border-color:#4f8ef7}
 
 <!-- PREVIEW TAB -->
 <div id="tab-preview" class="panel">
-  <div class="field">
-    <label>Post to preview</label>
-    <select id="previewPick" onchange="pickPreview(this.value)" style="width:100%"></select>
-  </div>
-  <div id="previewEmpty" class="empty">
-    <div style="font-size:2.5rem;margin-bottom:10px">📝</div>
-    <div>Generate a post first, then preview it here.</div>
-  </div>
-  <div id="previewContent" style="display:none">
-    <div class="preview-card">
-      <div class="preview-author">
-        <div class="avatar">MK</div>
-        <div>
-          <div style="font-weight:700;color:#111;font-size:0.9rem">Mohsen Khorsand</div>
-          <div style="color:#666;font-size:0.75rem">Senior PM · Salesforce</div>
-          <div style="color:#999;font-size:0.68rem">Just now · 🌐</div>
-        </div>
-      </div>
-      <div style="white-space:pre-wrap;color:#333;font-size:0.88rem;line-height:1.7" id="previewText"></div>
-      <div style="margin-top:12px;padding-top:10px;border-top:1px solid #eee;display:flex;gap:16px">
-        <span style="font-size:0.75rem;color:#666;font-weight:600">👍 Like</span>
-        <span style="font-size:0.75rem;color:#666;font-weight:600">💬 Comment</span>
-        <span style="font-size:0.75rem;color:#666;font-weight:600">🔄 Repost</span>
-        <span style="font-size:0.75rem;color:#666;font-weight:600">✉️ Send</span>
-      </div>
-    </div>
-    <div id="previewPostActions"></div>
-  </div>
+  <div class="sec-title">◈ Scheduled Posts <span id="previewCount" style="color:#4f8ef7"></span></div>
+  <div id="previewList"></div>
 </div>
 
 <script>
@@ -563,8 +537,7 @@ function renderPostActions(containerId) {
 }
 
 async function postToLinkedIn(containerId) {
-  const fromPreview = containerId === "previewPostActions";
-  const text = fromPreview ? (document.getElementById("previewText")?.textContent || "") : getPostText();
+  const text = getPostText();
   if (!text.trim()) { showToast("No post content!", "error"); return; }
   const btn = document.getElementById("postBtn-" + containerId);
   if (btn) { btn.disabled = true; btn.innerHTML = '<div class="spinner-w"></div> Posting...'; }
@@ -581,8 +554,7 @@ async function postToLinkedIn(containerId) {
     showToast("✅ Posted to LinkedIn successfully!", "success");
     addToHistory(text);
     // If this post came from the backlog, mark it posted so the scheduler never sends it twice
-    const linkedId = fromPreview ? (previewSource !== "editor" ? Number(previewSource) : linkedBacklogId) : linkedBacklogId;
-    const linked = linkedId && backlog.find(b => b.id === linkedId);
+    const linked = linkedBacklogId && backlog.find(b => b.id === linkedBacklogId);
     if (linked) { linked.status = "posted"; linked.generatedPost = text; saveBacklog(); }
   } catch(e) {
     if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> Post to LinkedIn Now'; }
@@ -654,29 +626,29 @@ function deleteHistory(id) {
 }
 
 // ── PREVIEW ──
-let previewSource = "editor";
-function pickPreview(v) { previewSource = v; renderPreview(); }
-
 function renderPreview() {
-  const editorText = getPostText();
-  const sel = document.getElementById("previewPick");
-  const items = backlog.filter(b => b.generatedPost);
-  if (previewSource !== "editor" && !items.find(b => String(b.id) === String(previewSource))) previewSource = "editor";
-  sel.innerHTML = `<option value="editor">Post in the editor${editorText.trim() ? "" : " (empty)"}</option>` +
-    items.map(b => `<option value="${b.id}" ${String(b.id)===String(previewSource)?"selected":""}>${b.status==="posted"?"✅ ":b.status==="scheduled"?"📅 ":""}${escHtml(b.topic.slice(0,60))}</option>`).join("");
-  sel.value = previewSource;
-  const src = previewSource === "editor" ? null : items.find(b => String(b.id) === String(previewSource));
-  const text = src ? src.generatedPost : editorText;
-  if (text.trim()) {
-    document.getElementById("previewEmpty").style.display = "none";
-    document.getElementById("previewContent").style.display = "block";
-    document.getElementById("previewText").textContent = text;
-    if (src && src.status === "posted") document.getElementById("previewPostActions").innerHTML = '<div class="btn-posted">✅ Already posted</div>';
-    else renderPostActions("previewPostActions");
-  } else {
-    document.getElementById("previewEmpty").style.display = "block";
-    document.getElementById("previewContent").style.display = "none";
+  const items = backlog.filter(b => b.status === "scheduled" && b.scheduleAt)
+    .sort((x, y) => new Date(x.scheduleAt) - new Date(y.scheduleAt));
+  document.getElementById("previewCount").textContent = items.length ? "· " + items.length : "";
+  const list = document.getElementById("previewList");
+  if (!items.length) {
+    list.innerHTML = '<div class="empty"><div style="font-size:2.5rem;margin-bottom:10px">📅</div><div>No scheduled posts yet. Schedule one from Ideas or Backlog.</div></div>';
+    return;
   }
+  list.innerHTML = items.map(it => `<div style="font-size:0.72rem;color:#4f8ef7;font-weight:600;margin:0 0 6px 2px">📅 ${fmtDate(it.scheduleAt)}</div>
+    <div class="preview-card">
+      <div class="preview-author">
+        <div class="avatar">MK</div>
+        <div>
+          <div style="font-weight:700;color:#111;font-size:0.9rem">Mohsen Khorsand</div>
+          <div style="color:#666;font-size:0.75rem">Senior PM · Salesforce</div>
+          <div style="color:#999;font-size:0.68rem">Scheduled · 🌐</div>
+        </div>
+      </div>
+      ${it.generatedPost
+        ? `<div style="white-space:pre-wrap;color:#333;font-size:0.88rem;line-height:1.7">${escHtml(it.generatedPost)}</div>`
+        : `<div style="color:#b45309;font-size:0.82rem;line-height:1.6"><b>${escHtml(it.topic)}</b><br>⚠ No post generated yet. Open Backlog and click Generate, or it will not be sent.</div>`}
+    </div>`).join("");
 }
 
 // ── BACKLOG ──
@@ -815,7 +787,11 @@ function renderBacklog() {
         </div>
       </div>
       <div class="expanded ${isExpanded?'show':''}">
-        ${item.generatedPost ? `<div class="generated-preview">${escHtml(item.generatedPost)}</div>` : `<div style="font-size:0.72rem;color:#5a5a7a;margin-bottom:10px;font-style:italic">No post generated yet</div>`}
+        ${item.generatedPost ? (isPosted ? `<div class="generated-preview">${escHtml(item.generatedPost)}</div>` : `<div class="generated-preview" id="bp-${item.id}" contenteditable="true" style="outline:none;border:1px solid #1e1e32" oninput="markDirty(${item.id})">${escHtml(item.generatedPost)}</div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+            <button class="btn-purple" id="bpSave-${item.id}" onclick="saveBacklogEdit(${item.id})">💾 Save</button>
+            <span id="bpNote-${item.id}" style="font-size:0.68rem;color:#5a5a7a">Click the text to edit, then Save</span>
+          </div>`) : `<div style="font-size:0.72rem;color:#5a5a7a;margin-bottom:10px;font-style:italic">No post generated yet</div>`}
         ${!isPosted ? `<div class="reschedule-box">
           <label style="color:#4f8ef7;font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;display:block">📅 Change schedule</label>
           <div class="grid2">
@@ -944,6 +920,24 @@ function removeImageRef() {
     updateCount();
   }
   showToast("Image reference removed.", "info");
+}
+
+// ── EDIT POST IN BACKLOG ──
+function markDirty(id) {
+  const n = document.getElementById("bpNote-" + id);
+  if (n) { n.textContent = "● Unsaved changes"; n.style.color = "#fbbf24"; }
+}
+function saveBacklogEdit(id) {
+  const el = document.getElementById("bp-" + id);
+  const it = backlog.find(b => b.id === id);
+  if (!el || !it) return;
+  const text = el.innerText.trim();
+  if (!text) { showToast("The post is empty.", "error"); return; }
+  it.generatedPost = text;
+  delete it.generatedVer; delete it.versionTotal;
+  if (linkedBacklogId === id) linkedBacklogId = null; // the editor no longer overwrites this saved text
+  saveBacklog();
+  showToast("💾 Post saved.", "success");
 }
 
 // ── EDITOR → BACKLOG ──

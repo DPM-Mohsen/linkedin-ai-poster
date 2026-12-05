@@ -344,7 +344,15 @@ function selectTag(containerId, optionsStr, stateKey, value) {
 }
 
 // ── TABS ──
+let postTextCache = "";
+function getPostText() {
+  const el = document.getElementById("outBody");
+  if (el && el.offsetParent !== null) postTextCache = el.innerText;
+  return postTextCache;
+}
+
 function switchTab(name) {
+  getPostText(); // snapshot line breaks before the Generate panel is hidden
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('nav-' + name).classList.add('active');
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -508,7 +516,7 @@ function renderPostActions(containerId) {
 }
 
 async function postToLinkedIn(containerId) {
-  const text = document.getElementById("outBody")?.innerText || document.getElementById("previewText")?.innerText || "";
+  const text = getPostText() || document.getElementById("previewText")?.textContent || "";
   if (!text.trim()) { showToast("No post content!", "error"); return; }
   const btn = document.getElementById("postBtn-" + containerId);
   if (btn) { btn.disabled = true; btn.innerHTML = '<div class="spinner-w"></div> Posting...'; }
@@ -595,7 +603,7 @@ function deleteHistory(id) {
 
 // ── PREVIEW ──
 function renderPreview() {
-  const text = document.getElementById("outBody")?.innerText || "";
+  const text = getPostText();
   if (text.trim()) {
     document.getElementById("previewEmpty").style.display = "none";
     document.getElementById("previewContent").style.display = "block";

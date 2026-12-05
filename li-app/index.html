@@ -613,6 +613,7 @@ function expandHistory(id) {
 }
 
 function reusePost(idx) {
+  linkedBacklogId = null;
   versions = [history[idx].text]; currentVer = 0;
   showOutput();
   switchTab('generate');
@@ -690,6 +691,9 @@ function addToBacklog() {
 async function generateFromBacklog(id) {
   const item = backlog.find(b => b.id === id);
   if (!item) return;
+  if (item.generatedPost && !confirm("Replace the current post for:\n\"" + item.topic.slice(0, 80) + "\"?\n\nOnly this post changes. You can restore the old one afterwards.")) return;
+  const prevPost = item.generatedPost || null;
+  linkedBacklogId = null; // nothing in the editor may write to another backlog item while this one loads
   generatingId = id; renderBacklog();
   document.getElementById("topic").value = item.topic;
   state.tone = item.tone; state.hook = item.hook || "Bold statement";
@@ -707,7 +711,7 @@ async function generateFromBacklog(id) {
     linkedBacklogId = id;
     versions = [data.post]; currentVer = 0; showOutput();
     const idx = backlog.findIndex(b => b.id === id);
-    if (idx >= 0) { backlog[idx].generatedPost = data.post; backlog[idx].status = backlog[idx].scheduleAt ? "scheduled" : "pending"; saveBacklog(); }
+    if (idx >= 0) { backlog[idx].generatedPost = data.post; if (prevPost) backlog[idx].prevPost = prevPost; backlog[idx].status = backlog[idx].scheduleAt ? "scheduled" : "pending"; saveBacklog(); }
   } catch(e) { showToast("❌ Error: " + e.message, "error"); }
   finally { generatingId = null; stopLoading(); renderBacklog(); }
 }
@@ -790,6 +794,7 @@ function renderBacklog() {
         ${item.generatedPost ? (isPosted ? `<div class="generated-preview">${escHtml(item.generatedPost)}</div>` : `<div class="generated-preview" id="bp-${item.id}" contenteditable="true" style="outline:none;border:1px solid #1e1e32" oninput="markDirty(${item.id})">${escHtml(item.generatedPost)}</div>
           <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
             <button class="btn-purple" id="bpSave-${item.id}" onclick="saveBacklogEdit(${item.id})">💾 Save</button>
+            ${item.prevPost ? `<button class="btn-sm" onclick="restorePrev(${item.id})">↩ Restore previous post</button>` : ""}
             <span id="bpNote-${item.id}" style="font-size:0.68rem;color:#5a5a7a">Click the text to edit, then Save</span>
           </div>`) : `<div style="font-size:0.72rem;color:#5a5a7a;margin-bottom:10px;font-style:italic">No post generated yet</div>`}
         ${!isPosted ? `<div class="reschedule-box">
@@ -938,6 +943,17 @@ function saveBacklogEdit(id) {
   if (linkedBacklogId === id) linkedBacklogId = null; // the editor no longer overwrites this saved text
   saveBacklog();
   showToast("💾 Post saved.", "success");
+}
+
+function restorePrev(id) {
+  const it = backlog.find(b => b.id === id);
+  if (!it || !it.prevPost) return;
+  const cur = it.generatedPost;
+  it.generatedPost = it.prevPost; it.prevPost = cur; // swap, so Restore also works as undo
+  delete it.generatedVer; delete it.versionTotal;
+  if (linkedBacklogId === id) linkedBacklogId = null;
+  saveBacklog();
+  showToast("↩ Previous post restored.", "success");
 }
 
 // ── EDITOR → BACKLOG ──
